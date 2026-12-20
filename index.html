@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Attendance Runway</title>
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="core.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap">
+        <nav><b>▰ &nbsp; Student tools</b> <span>OFFLINE TOOL</span></nav>
+        <h1>Attendance Runway</h1>
+        <p>
+          Plan subject-wise attendance. See the minimum classes to attend, how
+          many you can miss and where a target is out of reach.
+        </p>
+      </div>
+    </header>
+    <main>
+      <form>
+        <h2>Inputs</h2>
+        <label class="wide"
+          >Subject, attended, held, left<textarea
+            rows="4"
+            name="subjects"
+            required
+            maxlength="120000"
+            spellcheck="false"
+          >
+DSD, 18, 25, 15
+CN, 20, 24, 12
+SSDC, 15, 24, 10
+QRPS, 12, 16, 10</textarea></label
+        ><label
+          >Target (%)<input
+            type="number"
+            name="goal"
+            value="75"
+            min="1"
+            max="100"
+            step="1"
+            required
+        /></label>
+        <div class="row">
+          <button type="reset">Reset example</button
+          ><button class="primary" type="submit">Update</button>
+        </div>
+      </form>
+      <article>
+        <section>
+          <div class="row">
+            <h2>Results</h2>
+            <div>
+              <button id="download" hidden>Save</button>
+              <button id="print">Print</button>
+            </div>
+          </div>
+          <div id="warning" role="alert"></div>
+          <div id="view" aria-live="polite"></div>
+        </section>
+        <section>
+          <h2>Try this</h2>
+          Each line is subject, attended, held, remaining. Change DSD to 8, 20,
+          10 and see why attending every remaining class is still short of 75%.
+          <details>
+            <summary>Method and limits</summary>
+            <p>
+              For each subject, the plan rounds required attendance up to a
+              whole class. The recovery column counts consecutive classes needed
+              from today. A 100% target cannot be recovered after an absence.
+              Classes are equally weighted and no rounding or exemptions are
+              assumed. Use your own institution’s target.
+            </p>
+          </details>
+        </section>
+      </article>
+    </main>
+  </body>
+</html>
